@@ -84,6 +84,8 @@
 </template>
 
 <script setup vapor>
+import { onUnmounted } from 'vue';
+
 definePageMeta({ middleware: 'auth' })
 useHead({ title: "Pantau Jurnal Peserta — e-PKL / SMKN 4 Tasikmalaya." })
 
@@ -99,6 +101,8 @@ let isMovingPage = ref(false)
 let totalJournal = ref(0)
 let totalJournalNatural = ref(0)
 let totalUnvalidateJournal = ref(0)
+
+let unsubs_realtime_journal = null
 
 async function getJournalByInvalidAndPublic(loading=true) {
   isError.value = false
@@ -122,7 +126,7 @@ async function getJournalByInvalidAndPublic(loading=true) {
       totalUnvalidateJournal.value = res.totalItems
 
       // konversi waktu UTC dari server ke full date lokal indo
-      for(let i=0; i<res.totalItems; i++) {
+      for(let i=0; i<res.items.length; i++) {
         const date = new Date(journals.value.items[i].created);
         const options = {
           dateStyle: "full",
@@ -171,7 +175,7 @@ async function loadMore(page, loading=true) {
     journals.value.totalItems = res.totalItems
     journals.value.totalPages = res.totalPages
     totalUnvalidateJournal.value = res.totalItems
-    
+
     // gabungin item lama dengan yang baru
     journals.value.items = journals.value.items.concat(res.items)
     isLoading.value = false
@@ -196,11 +200,15 @@ const formatNum = new Intl.NumberFormat('en-US', {
 onMounted(() => {
   getJournalByInvalidAndPublic()
   getTotalJournal()
-  client.collection('jurnal').subscribe('*', function(e) {
+  unsubs_realtime_journal = client.collection('jurnal').subscribe('*', function(e) {
     if(e.action == 'create' || e.action == 'update') {
       getJournalByInvalidAndPublic(false)
     }
   },{})
+})
+
+onUnmounted(() => {
+  if(unsubs_realtime_journal) client.collection('jurnal').unsubscribe('*')
 })
 </script>
 
