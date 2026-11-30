@@ -111,7 +111,7 @@ async function getJournalByInvalidAndPublic(loading=true) {
   let filter = `isDraft=false && isValid=false`
   let sort = ``
   if(opsiFilter.value == 'terbaru') sort = `-created`
-  else if(opsiFilter.value = 'lama') sort = `created`
+  else if(opsiFilter.value == 'lama') sort = `created`
 
   try {
     let res = await client.collection('jurnal').getList(1, perPage, {
