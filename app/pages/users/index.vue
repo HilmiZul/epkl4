@@ -48,6 +48,8 @@
 </template>
 
 <script setup>
+import { onUnmounted } from 'vue'
+
 definePageMeta({ middleware: 'auth' })
 useHead({ title: "Users management — e-PKL / SMKN 4 Tasikmalaya." })
 let user = usePocketBaseUser()
@@ -57,6 +59,8 @@ let prokel = user.user.value.program_keahlian
 let isLoading = ref(true)
 let users = ref([])
 let keyword = ref('')
+
+let unsubs_realtime_users = null
 
 async function getUsers() {
   isLoading.value = true
@@ -82,8 +86,12 @@ const usersFiltered = computed(() => {
 
 onMounted(() => {
   getUsers()
-  client.collection('teacer_users').subscribe('*', function(e) {
+  unsubs_realtime_users = client.collection('teacher_users').subscribe('*', function(e) {
     if(e.action == 'update') getUsers()
   }, {})
+})
+
+onUnmounted(() => {
+  if(unsubs_realtime_users) client.collection('teacher_users').unsubscribe('*')
 })
 </script>
