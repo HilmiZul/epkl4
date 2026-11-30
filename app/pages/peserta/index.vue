@@ -20,7 +20,7 @@
             </div>
             <div class="modal-footer border-0 justify-content-center">
               <div v-if="isCreated" class="fst-italic text-muted">Berhasil dibuat!</div>
-              <span v-if="isCreatingUser" class="fst-italic text-muted">Membuat akun user peserta</span>
+              <span v-if="isCreatingUser" class="fst-italic text-muted">Sedang membuat user</span>
               <button v-if="!isCreated" @click="buatAkunPeserta" class="btn btn-dark me-2 border border-2 border-dark">Buatkan</button>
               <a v-if="!isCreated" class="link hand-cursor" data-bs-dismiss="modal">Nanti saja</a>
               <button v-if="isCreated" class="btn btn-light border border-2 border-dark" data-bs-dismiss="modal">Tutup</button>
@@ -341,6 +341,7 @@ const buatAkunPeserta = async () => {
   let tempUsers = []
   isCreatingUser.value = true
   isCreated.value = false
+
   try {
     for(let i=0; i<s.length; i++) {
       tempUsers.push({
@@ -353,12 +354,17 @@ const buatAkunPeserta = async () => {
         "siswa": s[i].id
       })
     }
+
+    // pantesan belum selesai dibuat udah ngasih tahu selesai
+    // bug fix: return Promise dan lakukan async kedalam map
     let res_create_users = await Promise.all(
-      tempUsers.map(data => {
-        client.collection('student_users').create(data, {'$autoCancel': false })
-        client.collection('siswa').update(data.siswa, { hasUser: true })
+      tempUsers.map(async (data) => {
+        await client.collection('student_users').create(data, {'$autoCancel': false })
+        await client.collection('siswa').update(data.siswa, { hasUser: true })
+        return true
       })
     )
+
     if(res_create_users) {
       isCreated.value = true
       isCreatingUser.value = false
