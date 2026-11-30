@@ -1,5 +1,23 @@
 # Changelog
 
+### 5.2.7 (30 November 2026)
+
+Bug fixes:
+
+- Duplicate fetch function on init Chart
+- Change the loop range for the first page
+- (typo): harusnya `opsiFilter.value == "lama"` pake operator komparasi bukan `=` haha
+- Return Promise when record is created:
+  - User creation
+  - Pantau jurnal
+- Ffix: role redirection
+- Change the operator, but (admin auth) middleware never use
+- (typo): the user's page never use
+
+Improvement:
+
+- Mengubah navigasi `href` ke `to`
+
 ### 5.2.6 (27 November 2026)
 
 - Allowed `wakasek` access Sertifikat
