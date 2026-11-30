@@ -290,18 +290,23 @@ async function getProkelForOption() {
 // load semua record dari pemetaan yang id IDUKA nya sama dengan parameter
 async function handleAccPkl(iduka) {
   isLoading.value = true
+
   // kumpulkan peserta yang iduka-nya sama. ubah status Acc. PKL dengan looping
   let idukaById = await client.collection('pemetaan').getFullList({
-    filter: "program_keahlian='"+prokel+"' && iduka='"+iduka+"'"
+    filter: `program_keahlian="${prokel}" && iduka="${iduka}"`
   })
+
   if(idukaById) {
     try {
+
+      // lupa return Promise dan lakuin async dalam map
       let promises = await Promise.all(
-        idukaById.map((item) => {
-          client.collection('pemetaan').update(item.id, { status_acc_pkl: true }, {'$autoCancel': false })
+        idukaById.map(async (item) => {
+          await client.collection('pemetaan').update(item.id, { status_acc_pkl: true }, {'$autoCancel': false })
           // console.log(item.id)
           // console.log('ubah ke true')
           // console.log('--------------------')
+          return true
         })
       )
       if(promises) {
