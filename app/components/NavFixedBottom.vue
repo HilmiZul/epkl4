@@ -17,7 +17,7 @@
         </li>
 
         <li class="nav-item me-2">
-          <nuxt-link class="nav-link text-dark" href="/peserta">
+          <nuxt-link class="nav-link text-dark" to="/peserta">
             <i class="bi bi-people fs-5"></i> <br>
             <span class="smallest">Peserta</span>
           </nuxt-link>
@@ -34,18 +34,11 @@
         </li>
 
         <li class="nav-item">
-          <nuxt-link class="nav-link text-dark" href="/profil">
+          <nuxt-link class="nav-link text-dark" to="/profil">
             <i class="bi bi-person fs-5"></i> <br>
             <span class="smallest">Profil</span>
           </nuxt-link>
         </li>
-
-        <!-- <li class="nav-item">
-          <nuxt-link class="nav-link  text-dark" href="/ubah-password">
-            <i class="bi bi-key fs-4"></i> <br>
-            <span class="smallest">Password</span>
-          </nuxt-link>
-        </li> -->
       </ul>
     </div>
   </nav>
@@ -85,9 +78,6 @@ onMounted(() => {
   client.collection('jurnal').subscribe('*', function(e){
     if(e.action == 'create' || e.action == 'update') getCountInvalidatedJournal()
   },{})
-  // client.collection('nilai').subscribe('*', function(e){
-  //   if(e.action == 'create' || e.action == 'update') getCountInvalidatedNilai()
-  // },{})
 })
 </script>
 
