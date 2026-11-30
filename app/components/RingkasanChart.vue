@@ -19,6 +19,7 @@ let count_belum_terserap = []
 async function countTerserapSemuaPeserta() {
   try {
     isLoading.value = true
+    client.autoCancellation(false)
     let resTerserap = await client.collection('pemetaan').getFullList({ filter: "program_keahlian='"+prokel+"' && status_acc_pkl=true" })
     let resTerpetakan = await client.collection('pemetaan').getFullList({ filter: "program_keahlian='"+prokel+"'" })
     let resBelumTerpetakan = await client.collection('siswa').getFullList({ filter: "program_keahlian='"+prokel+"' && status_pemetaan_pkl=false" })
@@ -77,11 +78,8 @@ async function initChartData() {
   }
 }
 
-const gambarChart = () => {
-}
 
 onMounted(() => {
-  countTerserapSemuaPeserta()
   initChartData()
 })
 </script>
