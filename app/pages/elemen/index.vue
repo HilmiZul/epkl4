@@ -89,6 +89,8 @@
 </template>
 
 <script setup vapor>
+import { navigateTo } from 'nuxt/app';
+
 definePageMeta({ middleware: 'auth' })
 useHead({ title: "Elemen — e-PKL / SMKN 4 Tasikmalaya." })
 let client = usePocketBaseClient()
@@ -103,7 +105,8 @@ let tujuan = ref('')
 let isSending = ref(false)
 let isDeleted = ref(false)
 
-if(role == 'admin' && role == 'jurusan' && role == 'guru') navigateTo('/404')
+// if(role == 'admin' && role == 'jurusan' && role == 'guru') navigateTo('/404')
+if(role == "tu" || role == "wakasek") navigateTo("/404")
 
 
 async function getElemenCp(loading=true) {
