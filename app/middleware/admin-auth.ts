@@ -8,7 +8,7 @@ export default defineNuxtRouteMiddleware(async (to, _from) => {
 
   if(isUserLoggedIn) {
     console.log(user?.user.value)
-    if(user?.user.value.role != 'admin' || user?.user.value.role != 'tu') {
+    if(user?.user.value.role != 'admin' && user?.user.value.role != 'tu') {
       return navigateTo('/404')
     }
   }
