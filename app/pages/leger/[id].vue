@@ -2,7 +2,7 @@
   <div class="card">
     <div class="card-header">
       <loading-placeholder v-if="isLoading" row="1" col="6" />
-      <span v-else class="h5 fw-bold text-muted">Validasi / <span class="text-dark">{{ certificate.expand.siswa.nama }}</span></span>
+      <span v-else class="h5 fw-bold text-muted">Leger Nilai / <span class="text-dark">{{ certificate.expand.siswa.nama }}</span></span>
       <span class="float-end">
         <NuxtLink to="/leger" class="btn btn-light btn-sm border border-2 border-dark">kembali</NuxtLink>
       </span>

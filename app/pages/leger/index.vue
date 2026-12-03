@@ -132,7 +132,7 @@
                 <div class="fs-1"><i class="bi bi-database-fill"></i></div>
                 <div class="fs-4">Belum tersedia</div>
                 <div>Nilai akan tampil apabila masa PKL selesai & peserta menyerehkan nilai.</div>
-                <div>Jika darurat, Guru Pembimbing dapat menambahkan dengan syarat memiliki daftar nilai dari IDUKA <i class="bi bi-arrow-up-right"></i></div>
+                <div>Jika darurat waktu, maka Anda dapat membuat Leger Nilai sendiri dengan syarat memiliki daftar nilai dari IDUKA <i class="bi bi-arrow-up-right"></i></div>
               </span>
             </div>
             <ul v-else v-for="(n, i) in nilai" :key="i" class="list-group list-group-flush">
