@@ -48,7 +48,7 @@
                 <textarea :disabled="isLoading" v-model="form.alamat" id="alamat" class="form form-control form-control-lg" cols="30" rows="3" placeholder="Alamat lengkap IDUKA. Gunain search enginge kalau bingung" required></textarea>
               </div>
               <div class="mb-4">
-                <label for="pimpinan">Pimpinan/PIC</label>
+                <label for="pimpinan">Pimpinan</label>
                 <input :disabled="isLoading" v-model="form.pimpinan" type="text" id="pimpinan" class="form form-control form-control-lg" placeholder="Kalau belum tahu, ketik '-'" required>
               </div>
               <div class="mb-4">
@@ -69,7 +69,7 @@
               </div>
               <!-- <input v-model="form.program_keahlian" type="hidden" :value="prokel" disabled id="prokel" class="form form-control"> -->
               <div class="mb-4">
-                <label for="pem_sekolah">PIC Sekolah</label>
+                <label for="pem_sekolah">PIC Sekolah</label><i class="bi bi-info-circle ms-2 hand-cursor" data-bs-toggle="modal" data-bs-target="#info-pic-sekolah"></i>
                 <select :disabled="isLoading" v-model="form.pembimbing_sekolah" id="pem_sekolah" class="form form-control form-select form-select-lg">
                   <option disabled value="" selected>&#8212;</option>
                   <option :disabled="isLoading" v-for="teacher in teachers" :key="teacher.id" :value="teacher.id">{{ teacher.nama }}</option>
@@ -140,6 +140,23 @@
           </div>
         </div>
       </form>
+    </div>
+
+    <!-- moda: info pic sekolah -->
+    <div class="modal" id="info-pic-sekolah" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border border-3 border-dark">
+          <div class="modal-header justify-content-start border-bottom border-bottom-0 fw-bold">
+            <i class="bi bi-info-circle"></i>&nbsp; PIC Sekolah
+          </div>
+          <div class="modal-body">
+            Guru yang melakukan monitoring dan bertanggung jawab terhadap tempat PKL (IDUKA).
+          </div>
+          <div class="modal-footer border-top border-top-0">
+            <button class="btn btn-light btn-sm border border-2 border-dark" data-bs-dismiss="modal">Oke</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
