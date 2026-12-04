@@ -23,7 +23,7 @@
             v-model="selectedPeserta"
             :options="nilai"
             :clear-on-select="true"
-            :custom-label="({expand}) => `${expand.siswa.nama}`"
+            :custom-label="({expand}) => `${expand.siswa.nama} — ${expand.siswa.kelas} — ${expand.iduka.nama}`"
             track-by="expand"
             label="expand"
             id="peserta"
