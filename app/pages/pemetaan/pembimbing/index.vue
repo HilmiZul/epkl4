@@ -14,9 +14,8 @@
         <div class="col-lg-12">
           <div class="alert alert-secondary pb-0">
             <ul>
-              <li>Pemetaan Pembimbing berikut akan memvalidasi Jurnal, Leger Nilai, Rapor dan Sertifikat Peserta</li>
-              <li>Pembimbing yang dipetakan ke IDUKA hanya sebagai PIC dari Sekolah ke IDUKA bersangkutan</li>
-              <li><strong>Usahakan Pemetaan PIC ke IDUKA selesai dan disamakan agar tidak <em>paciweuh</em> irisan antara sebagai PIC dan Validator</strong></li>
+              <li>Pemetaan <span class="fw-bold">Guru Pembimbing—Peserta</span> ini <span class="fw-bold">BUKAN</span> untuk Monitoring (berbeda dengan PIC Sekolah di menu IDUKA)</li>
+              <li><span class="fw-bold">Guru Pembimbing</span> bertanggung jawab sesuai dengan <nuxt-link to="/terms" target="_blank" class="link-external hand-cursor">Terms</nuxt-link></li>
             </ul>
           </div>
         </div>
