@@ -28,9 +28,9 @@
                 :multiple="true"
                 :close-on-search="false"
                 :clear-on-select="false"
-                :custom-label="({expand}) => `${expand?.siswa?.nama} - ${expand?.siswa?.kelas}`"
+                :custom-label="({expand}) => `${expand?.siswa?.nama} — ${expand?.siswa?.kelas} — ${expand?.iduka?.nama}`"
                 :disabled="pemetaan?.expand.pembimbing.konversi_jjm_ke_jumlah_siswa == form.siswa.length+curr_students.length"
-                track-by="siswa"
+                track-by="expand"
                 id="siswa"
                 placeholder="Pilih lebih dari satu"
                 label="nama"
@@ -80,7 +80,7 @@
 
           <ul v-for="(s,i) in curr_students" :key="s.id" class="list-group list-group-flush">
             <li class="list-group-item">
-              {{ s.nama }} <br>
+              <span class="fw-bold">{{ s.nama }}</span> <br>
               <span class="small text-muted">{{ s.kelas }}</span>
             </li>
           </ul>
@@ -90,8 +90,9 @@
           <ul v-for="(s,i) in form.siswa" :key="s.id" class="list-group list-group-flush">
             <li class="list-group-item">
               <button @click="()=>form.siswa.splice(i, 1)" class="border-0 bg-transparent float-end">X</button>
-              {{ s?.expand?.siswa?.nama }} - {{ s.expand?.iduka?.nama }} <br>
-              <span class="small text-muted">{{ s.expand?.siswa?.kelas }}</span>
+              <span class="fw-bold">{{ s?.expand?.siswa?.nama }}</span> <br>
+              <span class="small text-muted">{{ s.expand?.siswa?.kelas }}</span> <br>
+              <span class="text-muted">{{ s.expand?.iduka?.nama }}</span>
             </li>
           </ul>
           <!-- <table class="table border-0">
