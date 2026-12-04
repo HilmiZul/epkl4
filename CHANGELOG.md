@@ -1,5 +1,13 @@
 # Changelog
 
+### 5.2.8 (4 Desember 2026)
+
+- copy(leger): update sub title page and empty description
+- fix(Certificate): sorted by jurusan, IDUKA and student
+- Menambahkan custom label (Multiple select) untuk memerluas filter pencarian peserta
+- Memperingkas dan memperjelas keterangan Pemetaan pembimbing
+- Membuat informasi modal untuk mendeskripsikan `PIC Sekolah`
+
 ### 5.2.7 (30 November 2026)
 
 Bug fixes:
