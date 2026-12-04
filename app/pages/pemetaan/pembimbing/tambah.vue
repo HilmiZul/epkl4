@@ -42,8 +42,8 @@
                 :close-on-search="false"
                 :clear-on-select="false"
                 :disabled="!form.pembimbing || form.pembimbing.konversi_jjm_ke_jumlah_siswa == form.siswa.length"
-                :custom-label="({expand}) => `${expand?.siswa.nama} - ${expand?.siswa.kelas}`"
-                track-by="siswa"
+                :custom-label="({expand}) => `${expand?.siswa?.nama} — ${expand?.siswa?.kelas} — ${expand?.iduka?.nama}`"
+                track-by="expand"
                 id="siswa"
                 placeholder="Pilih lebih dari satu"
                 label="nama"
@@ -112,8 +112,9 @@
             <ul v-for="(s,i) in form.siswa" :key="s.id" class="list-group list-group-flush">
               <li class="list-group-item">
                 </br><button @click="()=>form.siswa.splice(i, 1)" class="border-0 bg-transparent float-end">X</button>
-                {{ s?.expand?.siswa?.nama }} - {{ s.expand?.iduka?.nama }} <br>
-                <span class="small text-muted">{{ s.expand?.siswa?.kelas }}</span>
+                <span class="fw-bold">{{ s?.expand?.siswa?.nama }}</span> <br>
+                <span class="small text-muted">{{ s.expand?.siswa?.kelas }}</span> <br>
+                <span class="text-muted">{{ s.expand?.iduka?.nama }}</span>
               </li>
             </ul>
           </div>
