@@ -150,6 +150,7 @@ async function getNilai() {
     // filter: `program_keahlian="${prokel}" && iduka.pembimbing_sekolah="${user.user.value.id}" && isEntrust=True && isValid=True`,
     filter: filterQuery,
     expand: `siswa, program_keahlian, iduka`,
+    sort: `program_keahlian.created, iduka.nama, siswa.nama`
   })
   if(res) {
     nilai.value = res
