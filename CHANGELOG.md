@@ -2,7 +2,15 @@
 
 ### 5.2.9 (7 Desember 2026)
 
-- chore: mod multiple select to display Program Keahlian and display to right side when it's selected
+Chore
+
+- (pemetaan pembimbing) mod multiple select to display Program Keahlian and display to right side when it's selected
+- (iduka) change `PIC Sekolah` to `multiple select` and display Program Keahlian
+
+Fix
+
+- Validate PIC Sekolah when edit IDUKA is open
+- Validate form `PIC Sekolah` when it's udpate or insert IDUKA
 
 ### 5.2.8 (4 Desember 2026)
 
