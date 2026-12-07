@@ -70,10 +70,23 @@
               <!-- <input v-model="form.program_keahlian" type="hidden" :value="prokel" disabled id="prokel" class="form form-control"> -->
               <div class="mb-4">
                 <label for="pem_sekolah">PIC Sekolah</label><i class="bi bi-info-circle ms-2 hand-cursor" data-bs-toggle="modal" data-bs-target="#info-pic-sekolah"></i>
-                <select :disabled="isLoading" v-model="form.pembimbing_sekolah" id="pem_sekolah" class="form form-control form-select form-select-lg">
-                  <option disabled value="" selected>&#8212;</option>
-                  <option :disabled="isLoading" v-for="teacher in teachers" :key="teacher.id" :value="teacher.id">{{ teacher.nama }}</option>
-                </select>
+
+                <multiselect
+                  v-model="form.pembimbing_sekolah"
+                  :options="teachers"
+                  :custom-label="({nama, expand}) => `${nama}`"
+                  :disabled="isLoading"
+                  track-by="nama"
+                  label="nama"
+                  id="pem_sekolah"
+                  placeholder="Pilih satu"
+                  required>
+                  <template #option="props">
+                    <div class="fw-bold mb-1">{{ props.option.nama }}</div>
+                    <div v-for="(item_prokel, i) in props.option?.expand.program_keahlian" :key="i" class="badge text-bg-dark small mt-1 me-1">{{ item_prokel.nama }}</div>
+                  </template>
+                </multiselect>
+
               </div>
               <div class="mb-4">
                 <label for="pem_iduka">Nama Lengkap Instruktur IDUKA</label>
@@ -201,6 +214,9 @@ async function updateIduka() {
   try {
     isSending.value = true
     isSaved.value = false
+
+    form.value.pembimbing_sekolah = form.value.pembimbing_sekolah.id
+
     let data = await client
       .collection("iduka")
       .update(form.value.id, form.value)
@@ -219,6 +235,8 @@ async function updateIduka() {
 
 async function getCompanyAndPemetaanById(loading=true) {
   isLoading.value = loading
+
+  client.autoCancellation(false)
   let res_iduka = await client
     .collection("iduka")
     .getOne(route.params.id, {
@@ -230,6 +248,7 @@ async function getCompanyAndPemetaanById(loading=true) {
   })
   if(res_iduka && res_pemetaan) {
     form.value = res_iduka
+    form.value.pembimbing_sekolah = res_iduka.expand.pembimbing_sekolah
     mapping.value = res_pemetaan
     isLoading.value = false
   }
@@ -241,6 +260,7 @@ async function getPembimbingSekolah(loading=true) {
     .collection("teacher_users")
     .getFullList({
       filter: `program_keahlian ~ "${prokel}" && role!="admin"`,
+      expand: `program_keahlian`,
       sort: "nama"
     })
   if(data) {
