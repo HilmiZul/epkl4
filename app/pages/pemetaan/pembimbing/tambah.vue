@@ -11,7 +11,7 @@
         <ul>
           <li>Pembimbing yang muncul hanya yang sudah memenuhi JJM (minimal 2 JP) dan belum pernah dipetakan sebelumnya</li>
           <li>Peserta didik yang muncul hanya yang sudah dipetakan ke IDUKA</li>
-          <li>Untuk meminimalisir sebrangan, usahakan memilih Peserta yang IDUKA-nya dipegang oleh Pembimbing ybs</li>
+          <li>JP adalah total beban jam, perhatikan apabila Guru ybs lintas Jurusan</li>
         </ul>
       </div>
 
@@ -29,7 +29,11 @@
                 id="pembimbing"
                 placeholder="Pilih satu"
                 required>
-                <template v-slot:singleLabel="{ option }"><strong>{{ option.nama }}</strong></template>
+                <!-- <template v-slot:singleLabel="{ option }"><strong>{{ option.nama }}</strong></template> -->
+                <template #option="props">
+                  <div class="fw-bold mb-1">{{ props.option.nama }}</div>
+                  <div v-for="(item_prokel, i) in props.option?.expand.program_keahlian" :key="i" class="badge text-bg-dark small mt-1 me-1">{{ item_prokel.nama }}</div>
+                </template>
               </multiselect>
             </div>
 
@@ -86,6 +90,12 @@
 
         <div class="col-md-6">
           <div v-if="form.pembimbing" class="row">
+            <div class="col-md-12 mb-3">
+              <span v-for="(prokel, i) in form.pembimbing?.expand?.program_keahlian" :key="i" class="badge text-bg-dark small me-1">
+                {{ prokel.nama }}
+              </span>
+            </div>
+
             <div class="col-md-6">
               <div class="alert">
                 <div class="fs-4 fw-bold">{{ form.pembimbing?.jjm }}</div>
