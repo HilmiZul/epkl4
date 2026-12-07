@@ -1,5 +1,9 @@
 # Changelog
 
+### 5.2.9 (7 Desember 2026)
+
+- chore: mod multiple select to display Program Keahlian and display to right side when it's selected
+
 ### 5.2.8 (4 Desember 2026)
 
 - copy(leger): update sub title page and empty description
