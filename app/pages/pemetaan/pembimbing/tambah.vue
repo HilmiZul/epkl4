@@ -11,7 +11,7 @@
         <ul>
           <li>Pembimbing yang muncul hanya yang sudah memenuhi JJM (minimal 2 JP) dan belum pernah dipetakan sebelumnya</li>
           <li>Peserta didik yang muncul hanya yang sudah dipetakan ke IDUKA</li>
-          <li>JP adalah total beban jam, perhatikan apabila Guru ybs lintas Jurusan</li>
+          <li>JP adalah total beban jam, perhatikan apabila Guru ybs beririsan</li>
         </ul>
       </div>
 
