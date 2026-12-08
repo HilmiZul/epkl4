@@ -47,14 +47,14 @@
                 <tr v-if="isLoading" class="text-center my-5">
                   <td colspan="3"><loading-placeholder v-if="isLoading" :row="5" :col="12" /></td>
                 </tr>
-                <tr v-else-if="mapping.items.length < 1" class="text-center">
+                <tr v-else-if="!isLoading && mapping.items.length < 1" class="text-center">
                   <td colspan="3">
                     <div class="text-muted"><i class="bi bi-database-fill fs-1"></i></div>
                     <div class="pb-3 text-muted">Belum tersedia/tidak ditemukan</div>
                   </td>
                 </tr>
 
-                <tr v-for="(pemetaan) in mapping.items" :key="pemetaan.id">
+                <tr v-else v-for="(pemetaan) in mapping.items" :key="pemetaan.id">
                   <!-- <td><span class="badge text-dark">{{ i+1 }}</span></td> -->
                   <td>
                     <div class="fw-bold mb-2">{{ pemetaan.expand.pembimbing.nama }}</div>
