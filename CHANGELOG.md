@@ -1,5 +1,18 @@
 # Changelog
 
+### 5.2.10 (8 Desember 2026)
+
+Feat
+
+- Add some information (NIP and Pangkat golongan) to TU's role
+- Create a load more and limit 20 records per page of `Pemetaan Pembimbing`
+
+Fixes
+
+- Display Pembibming Sekolah to the list of IDUKA
+- Move the important button `Arsipkan` to the left!
+- Unsubscribe realtime to stop the stack subscription
+
 ### 5.2.9 (7 Desember 2026)
 
 Chore
