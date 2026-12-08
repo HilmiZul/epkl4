@@ -5,7 +5,7 @@
       <span class="float-end ms-2">
         <nuxt-link v-if="role == 'admin' || role == 'jurusan'" to="/pemetaan/pkl" class="btn btn-light btn-sm border border-2 border-dark">Kembali</nuxt-link>
       </span>
-      <div v-if="isPembimbingAvailable.length > 0" class="float-end">
+      <div v-if="isPembimbingAvailable > 0" class="float-end">
         <nuxt-link v-if="role == 'admin' || role == 'jurusan'" to="/pemetaan/pembimbing/tambah" class="btn btn-dark btn-sm border border-2 border-dark"><i class="bi bi-plus-lg"></i> Tambah</nuxt-link>
       </div>
     </div>
@@ -21,11 +21,13 @@
         </div>
         <div class="col-lg-6">
           <div class="my-3 mt-0">
-            <input v-model="keyword" type="search" class="form form-control form-control-lg" placeholder="Cari nama pembimbing / peserta">
+            <form @submit.prevent="getPemetaanPembimbing()">
+              <input v-model="keyword" type="search" class="form form-control form-control-lg" placeholder="Cari nama pembimbing / peserta">
+            </form>
           </div>
         </div>
         <div class="col align-content-center">
-          <div class="mb-3 text-grey float-end badge text-dark">{{ mappingFiltered.length }} pemetaan</div>
+          <div class="mb-3 text-grey float-end badge text-dark">{{ mapping?.items?.length }} pemetaan</div>
         </div>
       </div>
 
@@ -43,16 +45,16 @@
 
               <tbody>
                 <tr v-if="isLoading" class="text-center my-5">
-                  <td colspan="3"><Loading /></td>
+                  <td colspan="3"><loading-placeholder v-if="isLoading" :row="5" :col="12" /></td>
                 </tr>
-                <tr v-else-if="mappingFiltered.length < 1" class="text-center">
+                <tr v-else-if="mapping.items.length < 1" class="text-center">
                   <td colspan="3">
                     <div class="text-muted"><i class="bi bi-database-fill fs-1"></i></div>
                     <div class="pb-3 text-muted">Belum tersedia/tidak ditemukan</div>
                   </td>
                 </tr>
 
-                <tr v-for="(pemetaan) in mappingFiltered" :key="pemetaan.id">
+                <tr v-for="(pemetaan) in mapping.items" :key="pemetaan.id">
                   <!-- <td><span class="badge text-dark">{{ i+1 }}</span></td> -->
                   <td>
                     <div class="fw-bold mb-2">{{ pemetaan.expand.pembimbing.nama }}</div>
@@ -113,6 +115,15 @@
         </div>
       </div>
 
+      <div class="col-md-12 mt-3">
+        <loading-placeholder v-if="isMovingPage" :row="5" :col="12" />
+        <div class="text-center">
+          <button v-if="mapping?.totalItems" :disabled="isMovingPage || mapping.page >= mapping.totalPages" @click="loadMore(mapping.page + 1, false)" class="btn btn-dark border border-2 border-dark">
+            muat lagi <i class="bi bi-arrow-down"></i>
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 </template>
@@ -127,12 +138,14 @@ let prokel = user.user.value.program_keahlian
 let mapping = ref([])
 let isLoading = ref(true)
 let keyword = ref('')
-let isPembimbingAvailable = ref([])
+let isPembimbingAvailable = ref(0)
 let curr_students = ref([])
 let siswaId = ref('')
 let siswaNama = ref('')
 let pembimbingNama = ref('')
 let pemetaanId = ref('')
+let isMovingPage = ref(false)
+let perPage = 20
 
 if(role == 'guru' || role == 'tu' || role == 'wakasek') navigateTo('/404')
 
@@ -166,11 +179,11 @@ async function getPemetaanPembimbing() {
 
   let filters = `program_keahlian ~ "${prokel}"`
   if(keyword.value) {
-    filters = `program_keahlian ~ "${prokel}" && pembimbing.nama~"${keyword.value}"`
+    filters = `program_keahlian ~ "${prokel}" && (pembimbing.nama~"${keyword.value}" || siswa.nama?~"${keyword.value}")`
   }
 
   client.autoCancellation(false)
-  let res_pemetaan = await client.collection("pemetaan_pembimbing").getFullList({
+  let res_pemetaan = await client.collection("pemetaan_pembimbing").getList(1, perPage, {
     // filter: "program_keahlian='"+prokel+"'",
     filter: filters,
     expand: "pembimbing, siswa, program_keahlian",
@@ -180,16 +193,59 @@ async function getPemetaanPembimbing() {
   // kalo belum, proses pemetaan pembimbing ga diizinin haha
   // bagian hanya dilakukan saat halaman ini dibuka
   // let res_pembimbing = await client.collection('teacher_users').getFullList({
-  let res_pembimbing = await client.collection('teacher_users').getFullList({
+  let res_pembimbing = await client.collection('teacher_users').getList(1,1,{
     // filter: "program_keahlian='"+prokel+"' && role!='admin'"
     filter: "role!='admin'"
   })
   if(res_pemetaan && res_pembimbing) {
     isLoading.value = false
     mapping.value = res_pemetaan
-    isPembimbingAvailable.value = res_pembimbing
+    isPembimbingAvailable.value = res_pembimbing.totalItems
     for(let i=0; i<res_pemetaan.length; i++) {
       curr_students.value.push(res_pemetaan[i].expand.siswa)
+    }
+  }
+}
+
+/**
+ * @param page page selanjutnya +1 dari page saatini
+ * @param loading tampilkan loading selama data belum tersaji
+ */
+async function loadMore(page, loading=true) {
+  isLoading.value = loading
+  isMovingPage.value = true
+
+  let filters = `program_keahlian ~ "${prokel}"`
+  if(keyword.value) {
+    filters = `program_keahlian ~ "${prokel}" && pembimbing.nama~"${keyword.value}"`
+  }
+
+  client.autoCancellation(false)
+  let res_pemetaan = await client.collection("pemetaan_pembimbing").getList(page, perPage, {
+    // filter: "program_keahlian='"+prokel+"'",
+    filter: filters,
+    expand: "pembimbing, siswa, program_keahlian",
+    sort: "pembimbing.nama"
+  })
+
+  let res_pembimbing = await client.collection('teacher_users').getFullList({
+    // filter: "program_keahlian='"+prokel+"' && role!='admin'"
+    filter: "role!='admin'"
+  })
+  if(res_pemetaan && res_pembimbing) {
+    isPembimbingAvailable.value = res_pembimbing
+
+    mapping.value.page = res_pemetaan.page
+    mapping.value.perPage = res_pemetaan.perPage
+    mapping.value.totalItems = res_pemetaan.totalItems
+    mapping.value.totalPages = res_pemetaan.totalPages
+    mapping.value.items = mapping.value.items.concat(res_pemetaan.items)
+
+    isLoading.value = false
+    isMovingPage.value = false
+
+    for(let i=0; i<res_pemetaan.items.length; i++) {
+      curr_students.value.push(res_pemetaan.items[i].expand.siswa)
     }
   }
 }
@@ -219,14 +275,14 @@ function setModalHapusPemetaan(getSiswaId, getSiswaNama, getPembimbingNama, getP
 //   }
 // }
 
-const mappingFiltered = computed(() => {
-  return mapping.value.filter((i) => {
-    return (
-      i.expand?.pembimbing?.nama?.toLowerCase().includes(keyword.value.toLowerCase()) ||
-      i.expand?.siswa?.some((j) => j.nama.toLowerCase().includes(keyword.value.toLowerCase()))
-    )
-  })
-})
+// const mappingFiltered = computed(() => {
+//   return mapping.value.filter((i) => {
+//     return (
+//       i.expand?.pembimbing?.nama?.toLowerCase().includes(keyword.value.toLowerCase()) ||
+//       i.expand?.siswa?.some((j) => j.nama.toLowerCase().includes(keyword.value.toLowerCase()))
+//     )
+//   })
+// })
 
 onMounted(() => {
   getPemetaanPembimbing()
