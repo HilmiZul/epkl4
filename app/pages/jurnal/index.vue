@@ -531,9 +531,9 @@ onMounted(() => {
   // })
 })
 
-onUnmounted(() => {
-  if(unsubsJournal) client.collection('jurnal').unsubscribe('*')
-})
+// onUnmounted(() => {
+//   if(unsubsJournal) client.collection('jurnal').unsubscribe('*')
+// })
 </script>
 
 <style scoped>
