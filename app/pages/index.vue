@@ -156,6 +156,8 @@
 </template>
 
 <script setup>
+import { onUnmounted } from 'vue'
+
 definePageMeta({
   middleware: 'auth',
 })
@@ -178,6 +180,8 @@ let jumlah_peserta = ref(0)
 let jumlah_iduka = ref(0)
 let jumlah_pembimbing = ref(0)
 let jumlah_jurnal_belum_valid = ref(0)
+
+let unsubsJournal = null
 
 async function getInfo() {
   isLoading.value = true
@@ -240,10 +244,14 @@ onMounted(() => {
   getIduka()
   getPembimbing()
   getJournalNotValidYet()
-  client.collection('jurnal').subscribe('*', function(e) {
+  unsubsJournal = client.collection('jurnal').subscribe('*', function(e) {
     if(e.action == 'create' || e.action == 'update') {
       getJournalNotValidYet(false)
     }
   },{})
+})
+
+onUnmounted(() => {
+  if(unsubsJournal) client.collection('jurnal').unsubscribe('*')
 })
 </script>
