@@ -199,12 +199,12 @@
                   <div class="fw-bold">Alamat</div>
                   <p>{{ pratinjau_iduka.expand.iduka.alamat }}</p>
                   <div class="fw-bold">Pembimbing</div>
-                  <p v-if="pratinjau_iduka.expand.iduka.pembimbing_sekolah">
+                  <div v-if="pratinjau_iduka.expand.iduka.pembimbing_sekolah">
                     {{ pratinjau_iduka.expand.iduka.expand.pembimbing_sekolah.nama }}
                     <div class="text-muted">{{ pratinjau_iduka.expand.iduka.expand.pembimbing_sekolah.nip }}</div>
                     <div class="text-muted">{{ pratinjau_iduka.expand.iduka.expand.pembimbing_sekolah.pangkat_golongan }}</div>
-                  </p>
-                  <p v-else>&#8212;</p>
+                  </div>
+                  <div v-else>&#8212;</div>
                 </div>
               </div>
             </div>
