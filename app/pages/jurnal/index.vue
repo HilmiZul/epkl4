@@ -236,6 +236,7 @@ let count_total_sesuai = ref(0)
 
 const filterProkel = prokel.map(id => `program_keahlian ?= "${id}"`).join(' || ')
 
+let unsubsJournal = null
 
 // ambil total semua jurnal yang sesuai elemen
 // masukkan ke var count_total_sesuai 
@@ -512,7 +513,7 @@ onMounted(() => {
   getIdukaByCurrentUser()
   getCurrentStatJournalBySesuaiElemen()
   client.autoCancellation(false)
-  client.collection('jurnal').subscribe('*', function(e) {
+  unsubsJournal = client.collection('jurnal').subscribe('*', function(e) {
     // if(e.action == 'create') {
     //   getJournals(false)
     //   getCurrentStatJournalBySesuaiElemen()
@@ -531,7 +532,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  client.realtime.unsubscribe()
+  if(unsubsJournal) client.collection('jurnal').unsubscribe('*')
 })
 </script>
 
