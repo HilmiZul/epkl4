@@ -103,6 +103,10 @@
                   <NuxtLink :to="`https://www.google.com/maps/search/?api=1&query=${company.nama} ${company.alamat}`" target="_blank" class="link text-grey">Lihat peta <i class="bi bi-arrow-up-right-square"></i></NuxtLink>
                 </div>
 
+                <div class="text-muted mb-2">
+                  {{ company?.expand.pembimbing_sekolah?.nama }}
+                </div>
+
                 <div class="text-muted small">
                   <span class="badge border border-1 border-grey smallest text-muted rounded-pill me-1">{{ company.wilayah.charAt(0).toUpperCase() + company.wilayah.slice(1) }} kota</span>
                   <span class="badge border border-1 border-grey smallest text-muted rounded-pill me-1">{{ company.expand.program_keahlian.nama }}</span>
@@ -151,7 +155,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content border border-3 border-dark shadow-lg">
         <div class="modal-header fw-bold border-bottom border-bottom-0">
-          <div class="fs-4">{{ pratinjau_iduka?.nama }} <span v-if="pratinjau_iduka.isArchive" class="badge text-bg-white text-muted border-grey">Arsip</span></div>
+          <div class="fs-4">{{ pratinjau_iduka?.nama }} <span v-if="pratinjau_iduka.isArchive" class="badge text-bg-dark">Arsip</span></div>
           <button class="btn-close" label="Close" data-bs-dismiss="modal"></button>
         </div>
         <div v-if="pratinjau_iduka" class="modal-body py-3">
@@ -177,7 +181,7 @@
           <p v-if="pratinjau_iduka.catatan">{{ pratinjau_iduka.catatan }}</p>
           <p v-else>&#8212;</p>
         </div>
-        <div v-if="(role == 'admin' || role == 'jurusan') && pratinjau_iduka.terisi < 1" class="modal-footer border-0">
+        <div v-if="(role == 'admin' || role == 'jurusan') && pratinjau_iduka.terisi < 1" class="modal-footer border-0 justify-content-start">
           <button v-if="!pratinjau_iduka.isArchive" @click="handleArchive(true,pratinjau_iduka.id)" class="btn btn-dark border border-2 border-dark" data-bs-dismiss="modal"><i class="bi bi-archive"></i> Arsipkan</button>
           <button v-else @click="handleArchive(false,pratinjau_iduka.id)" class="btn btn-dark border border-2 border-dark" data-bs-dismiss="modal"><i class="bi bi-archive"></i> Buka arsip</button>
         </div>
