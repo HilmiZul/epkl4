@@ -12,6 +12,7 @@ Fixes
 - Display Pembibming Sekolah to the list of IDUKA
 - Move the important button `Arsipkan` to the left!
 - Unsubscribe realtime to stop the stack subscription
+- Hide results Pemetaan Pembibming before querying is done
 
 ### 5.2.9 (7 Desember 2026)
 
