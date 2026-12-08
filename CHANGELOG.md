@@ -13,6 +13,7 @@ Fixes
 - Move the important button `Arsipkan` to the left!
 - Unsubscribe realtime to stop the stack subscription
 - Hide results Pemetaan Pembibming before querying is done
+- Clear warning: p element can't wrap a div el, so remove p using a div
 
 ### 5.2.9 (7 Desember 2026)
 
