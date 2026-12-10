@@ -9,11 +9,11 @@
       </div>
       <div class="row">
         <div class="col-md-7 p-0">
-          <div v-if="!isLoadingJournals" class="mb-2 text-center text-muted smallest">
+          <!-- <div v-if="!isLoadingJournals" class="mb-2 text-center text-muted smallest"> -->
             <!--<span v-if="journals.totalItems" class="float-start">Halaman {{ journals.page }} dari {{ journals.totalPages }}</span>-->
-            <span v-if="journals.totalItems" class="badge text-dark"><span class="fw-bold">{{ journals.totalItems }}</span> Jurnal</span>
+            <!-- <span v-if="journals.totalItems" class="badge text-dark"><span class="fw-bold">{{ journals.totalItems }}</span> Jurnal</span> -->
             <!-- <span v-if="journals.totalItems">Menampilkan {{ journals.items.length }}  dari {{ journals.totalItems }} Jurnal</span> -->
-          </div>
+          <!-- </div> -->
           <div class="row">
             <div class="col-md-12">
               <!-- Menunggu jurnal termuat -->
