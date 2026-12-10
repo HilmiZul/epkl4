@@ -1,5 +1,9 @@
 # Changelog
 
+### 5.2.11 (10 Desember 2026)
+
+- fix(leger): only public and valid journals can display leger nilai
+
 ### 5.2.10 (8 Desember 2026)
 
 Feat
