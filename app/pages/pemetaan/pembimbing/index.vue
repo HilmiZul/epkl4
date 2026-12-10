@@ -145,7 +145,7 @@ let siswaNama = ref('')
 let pembimbingNama = ref('')
 let pemetaanId = ref('')
 let isMovingPage = ref(false)
-let perPage = 20
+let perPage = 5
 
 if(role == 'guru' || role == 'tu' || role == 'wakasek') navigateTo('/404')
 
