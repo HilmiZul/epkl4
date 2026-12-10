@@ -3,7 +3,7 @@
     <div class="card-header">
       <span class="h5 quicksand fw-bold"><i class="bi bi-patch-check"></i> Leger</span>
       <span v-if="role == 'jurusan' || role == 'guru'" class="float-end">
-        <NuxtLink v-if="journalCount > 0 && journalNotValidCount < 1" to="/leger/tambah" class="btn btn-dark btn-sm border border-2 border-dark">
+        <NuxtLink v-if="journalNotDraftAndValidCount > 0" to="/leger/tambah" class="btn btn-dark btn-sm border border-2 border-dark">
           <i class="bi bi-plus"></i> Tambah
         </NuxtLink>
       </span>
@@ -93,7 +93,7 @@
     </div>
 
     <div v-else-if="role == 'jurusan' || role == 'guru'" class="card-body">
-      <div v-if="journalCount > 0 && journalNotValidCount < 1">
+      <div v-if="journalNotDraftAndValidCount > 0">
         <div v-if="nilaiNotValid?.length > 0" class="alert alert-secondary fs-6">
           Ada <span class="fw-bold">{{ nilaiNotValid.length }}</span> Nilai yang belum divalidasi
         </div>
@@ -217,9 +217,9 @@ let client = usePocketBaseClient()
 let user = usePocketBaseUser()
 let user_id = user?.user.value.id
 let role = user?.user.value.role
-let prokel = user?.user.value.program_keahlian
+// let prokel = user?.user.value.program_keahlian
 let nilai = ref([])
-let isLoaded = ref(false)
+// let isLoaded = ref(false)
 let isLoading = ref(true)
 let keyword = ref('')
 let nilaiNotValid = ref('')
@@ -232,8 +232,8 @@ let listLeger = ref([])
 let countSiswaOnRombel = ref(0)
 let walikelas = ref('')
 
-let journalNotValidCount = ref(0)
-let journalCount = ref(0)
+let journalNotDraftAndValidCount = ref(0)
+// let journalCount = ref(0)
 
 async function getRombel() {
   let res = await client.collection('rombel').getFullList({
@@ -357,29 +357,32 @@ function unduhLeger() {
 }
 
 // FETCH JURNAL by pembimbing.id where draft=false and isValid=false
+// fix: isValid=true
+// results condition: jurnal bukan draft dan sudah valid
 async function getJurnalByPembimbing() {
   let res = await client.collection('jurnal').getList(1, 1, {
     // filter: `iduka.pembimbing_sekolah="${user?.user.value.id}" && isDraft=false && isValid=false`
-    filter: `pembimbing="${user?.user.value.id}" && isDraft=false && isValid=false`
+    filter: `pembimbing="${user?.user.value.id}" && isDraft=false && isValid=true`
   })
 
   if(res) {
-    journalNotValidCount.value = res.totalItems
+    journalNotDraftAndValidCount.value = res.totalItems
   }
 }
 
 
 // FETCH JURNAL hanya berdasarkan guru pembimbing saja
-async function getJurnalOnlyByPembimbing() {
-  let res = await client.collection('jurnal').getList(1, 1, {
+// async function getJurnalOnlyByPembimbing() {
+//   let res = await client.collection('jurnal').getList(1, 1, {
     // filter: `iduka.pembimbing_sekolah="${user?.user.value.id}" && isDraft=false && isValid=false`
-    filter: `pembimbing="${user?.user.value.id}"`
-  })
 
-  if(res) {
-    journalCount.value = res.totalItems
-  }
-}
+//     filter: `pembimbing="${user?.user.value.id}"`
+//   })
+//
+//   if(res) {
+//     journalCount.value = res.totalItems
+//   }
+// }
 
 
 
@@ -389,7 +392,6 @@ onMounted(() => {
   getEntrust()
   getNilaiByNotVerify()
   getJurnalByPembimbing()
-  getJurnalOnlyByPembimbing()
   // client.autoCancellation(false)
   // client.collection('nilai').subscribe('*', function(e) {
   //   if(e.action == 'create' || e.action == 'update') getNilai(false)
