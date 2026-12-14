@@ -116,7 +116,7 @@
           </div>
 
           <div class="col-md-3">
-            <NuxtLink to="/peserta" class="link border-0">
+            <NuxtLink v-if="role == 'wakasek'" to="/peserta" class="link border-0">
               <div class="card">
                 <div class="card-body">
                   <h2 v-if="!isLoadingPeserta" class="fw-bold">{{ jumlah_peserta }}</h2>
@@ -129,6 +129,18 @@
                 </div>
               </div>
             </NuxtLink>
+
+            <div v-else class="card">
+              <div class="card-body">
+                <h2 v-if="!isLoadingPeserta" class="fw-bold">{{ jumlah_peserta }}</h2>
+                <h4 v-else>
+                  <p class="placeholder-glow">
+                    <span class="placeholder col-6"></span>
+                  </p>
+                </h4>
+                <span class="fw-normal">Pesetrta</span>
+              </div>
+            </div>
           </div>
         </div>
 
