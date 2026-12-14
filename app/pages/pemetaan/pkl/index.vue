@@ -14,14 +14,14 @@
         <div class="col-lg-6">
           <form @submit.prevent="getPemetaan">
             <div class="my-3 mt-0 input-group">
-              <input v-model="keyword" type="search" class="form form-control form-control-lg" placeholder="Cari nama IDUKA / peserta" />
+              <input v-model="keyword" type="search" class="form form-control form-control" placeholder="Cari nama IDUKA / peserta" />
               <button class="btn btn-dark ms-2 border border-2 border-dark">Cari</button>
             </div>
           </form>
         </div>
 
         <div v-if="role == 'admin' || role == 'jurusan'" class="col-md-3 mb-3">
-          <select @change="getPemetaan" v-model="selectedPembimbing" name="filterPembimbing" id="" class="form form-select form-select-lg">
+          <select @change="getPemetaan" v-model="selectedPembimbing" name="filterPembimbing" id="" class="form form-select">
             <option value="">Semua Pembimbing</option>
             <option v-for="p in pembimbing" :key="p.id" :value="p.id">{{ p.nama }}</option>
           </select>
@@ -29,7 +29,7 @@
 
         <div v-if="role == 'tu' || role == 'wakasek'" class="col-lg-3">
           <div class="my-3 mt-0">
-            <select v-model="selectedProkel" @change="getPemetaan" class="form form-select form-select-lg">
+            <select v-model="selectedProkel" @change="getPemetaan" class="form form-select">
               <option value="">Semua Jurusan</option>
               <option v-for="p in opsiProkel" :key="p.id" :value="p.id">{{ p.nama }}</option>
             </select>

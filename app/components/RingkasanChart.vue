@@ -53,10 +53,10 @@ async function initChartData() {
       datasets: [{
         label: "Jumlah peserta",
         backgroundColor: [
-          'rgba(10, 138, 102, .5)',
-          'rgba(54, 162, 235, .5)',
-          'rgba(255, 205, 86, .5)',
-          'rgba(255, 99, 132, .5)',
+          'rgba(10, 138, 102, .2)',
+          'rgba(54, 162, 235, .2)',
+          'rgba(255, 205, 86, .2)',
+          'rgba(255, 99, 132, .2)',
         ],
         borderColor: 'rgb(0, 0, 0)',
         data: [

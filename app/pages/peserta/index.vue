@@ -30,12 +30,12 @@
       </div>
     </div>
     <div class="card-body">
-      <div v-if="role == 'jurusan' && peserta_belum_pemetaan?.totalItems > 0" class="alert alert-secondary">
+      <div v-if="role == 'jurusan' && peserta_belum_pemetaan?.totalItems > 0" class="alert alert-secondary small">
         Ada <span class="fw-bold">{{ peserta_belum_pemetaan.totalItems }}</span> yang belum pemetaan PKL. <span class="hand-cursor border-bottom border-2 border-dark" data-bs-toggle="modal" data-bs-target="#peserta-belum-pemetaan">Lihat</span>
       </div>
 
       <!-- Single modal: Peserta belum pemetaan -->
-      <div class="modal" id="peserta-belum-pemetaan">
+      <div class="modal" id="peserta-belum-pemetaan" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content border border-3 border-dark shadow-lg">
             <div class="modal-header fw-bold border-bottom border-bottom-0">
@@ -83,7 +83,7 @@
         <div class="col-lg-6">
           <form @submit.prevent="getStudents">
             <div class="my-3 mt-0 input-group">
-              <input type="search" v-model="keyword" class="form form-control form-control-lg" placeholder="Cari nama" />
+              <input type="search" v-model="keyword" class="form form-control form-control" placeholder="Cari nama" />
               <button class="btn btn-dark ms-2 border border-2 border-dark">Cari</button>
             </div>
           </form>
@@ -91,7 +91,7 @@
 
         <div v-if="role == 'tu' || role == 'wakasek'" class="col-lg-3">
           <div class="my-3 mt-0">
-            <select v-model="selectedProkel" @change="getStudents()" class="form form-select form-select-lg">
+            <select v-model="selectedProkel" @change="getStudents()" class="form form-select">
               <option value="">Semua Jurusan</option>
               <option v-for="p in opsiProkel" :key="p.id" :value="p.id">{{ p.nama }}</option>
             </select>

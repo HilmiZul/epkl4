@@ -1,5 +1,5 @@
 <template>
-  <div class="col-md-6">
+  <div class="col-md-6 mb-4">
     <div v-if="isLoading">
       <loading-placeholder row="1" col="12" />
     </div>

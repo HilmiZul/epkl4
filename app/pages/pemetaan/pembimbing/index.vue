@@ -12,7 +12,7 @@
     <div class="card-body">
       <div class="row">
         <div class="col-lg-12">
-          <div class="alert alert-secondary pb-0">
+          <div class="alert alert-secondary pb-0 small">
             <ul>
               <li>Pemetaan <span class="fw-bold">Guru Pembimbing—Peserta</span> ini <span class="fw-bold">BUKAN</span> untuk Monitoring (berbeda dengan PIC Sekolah di menu IDUKA)</li>
               <li><span class="fw-bold">Guru Pembimbing</span> bertanggung jawab sesuai dengan <nuxt-link to="/terms" target="_blank" class="link-external hand-cursor">Terms</nuxt-link></li>
@@ -22,7 +22,7 @@
         <div class="col-lg-6">
           <div class="my-3 mt-0">
             <form @submit.prevent="getPemetaanPembimbing()">
-              <input v-model="keyword" type="search" class="form form-control form-control-lg" placeholder="Cari nama pembimbing / peserta">
+              <input v-model="keyword" type="search" class="form form-control" placeholder="Cari nama pembimbing / peserta">
             </form>
           </div>
         </div>
@@ -98,7 +98,7 @@
           <!-- Single Modal confirm: apakah ingin mengapus siswa terpilih dari pemetaan guru ini? -->
           <div class="modal" id="hapus-pemetaan" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-              <div class="modal-content rounded-0 border border-2 border-dark shadow-lg">
+              <div class="modal-content rounded-0 border border-3 border-dark shadow-lg">
                 <div class="modal-header rounded-0 h5 bg-danger quicksand border-bottom border-bottom-0">
                   Hapus dari Pembimbing
                 </div>

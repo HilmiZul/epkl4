@@ -25,9 +25,10 @@ let role = user?.user.value.role
 
 html, body {
   /* background: #f5fff2 url('~/assets/img/bg.webp') no-repeat center bottom fixed; */
-  background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed;
+  /* background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed; */
+  background-color: #fff;
   background-size: cover;
-  /*background-color: #f5fff2;*/
+  /* background-color: #f5fff2; */
   font-family: "Quicksand", sans-serif;
   font-weight: 500;
 }
@@ -49,13 +50,15 @@ html, body {
   font-style: normal;
 }
 .shadow-lg {
-  box-shadow: 0.2rem 0.2rem 0 #000000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000000 !important; */
+  box-shadow: none !important;
 }
 .card {
   border-radius: 32px !important;
   corner-shape: squircle;
   border: 2.5px solid #212529 !important;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .card .card-header {
   border-bottom: 2.5px solid #212529 !important;
@@ -73,10 +76,11 @@ html, body {
   /* border: 1.9px solid transparent !important; */
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .btn:hover {
-  transform: translate(2px,2px);
+  /* transform: translate(2px,2px); */
   /* border: 1.9px solid transparent !important; */
   box-shadow: none !important;
 }
@@ -91,7 +95,8 @@ html, body {
   border: 2.3px solid #000000;
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .form:focus {
   border-color: #000000;
@@ -262,7 +267,8 @@ input[type="checkbox"]:not(:checked) {
   border: 2.3px solid #000000 !important;
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000000 !important; */
+  box-shadow: none !important;
 }
 .badge {
   border: 1.8px solid #000 !important

@@ -12,14 +12,14 @@
         <div class="col-lg-6">
           <form @submit.prevent="getCompanies">
             <div class="my-3 mt-0 input-group">
-              <input type="search" v-model="keyword" class="form form-control form-control-lg" placeholder="Cari nama IDUKA" />
+              <input type="search" v-model="keyword" class="form form-control form-control" placeholder="Cari nama IDUKA" />
               <button class="btn btn-dark ms-2 border border-2 border-dark">Cari</button>
             </div>
           </form>
         </div>
         <div v-if="role == 'admin' || role == 'jurusan'" class="col-lg-3">
           <div class="my-3 mt-0">
-            <select v-model="selectedArchive" @change="getCompanies" class="form form-select form-select-lg">
+            <select v-model="selectedArchive" @change="getCompanies" class="form form-select">
               <option value="semua">Semua</option>
               <option value="arsip">Arsip</option>
               <option value="hide">Sembunyikan Arsip</option>
@@ -28,7 +28,7 @@
         </div>
         <div v-if="role == 'tu' || role == 'wakasek'" class="col-lg-3">
           <div class="my-3 mt-0">
-            <select v-model="selectedProkel" @change="getCompanies" class="form form-select form-select-lg">
+            <select v-model="selectedProkel" @change="getCompanies" class="form form-select">
               <option value="">Semua Jurusan</option>
               <option v-for="p in opsiProkel" :key="p.id" :value="p.id">{{ p.nama }}</option>
             </select>
@@ -101,10 +101,6 @@
 
                 <div class="text-muted mb-2">
                   <NuxtLink :to="`https://www.google.com/maps/search/?api=1&query=${company.nama} ${company.alamat}`" target="_blank" class="link text-grey">Lihat peta <i class="bi bi-arrow-up-right-square"></i></NuxtLink>
-                </div>
-
-                <div class="text-muted mb-2">
-                  {{ company?.expand.pembimbing_sekolah?.nama }}
                 </div>
 
                 <div class="text-muted small">

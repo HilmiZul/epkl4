@@ -23,7 +23,8 @@ let user = usePocketBaseUser()
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
 
 html, body {
-  background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed;
+  /* background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed; */
+  background-color: #fff;
   background-size: cover;
   font-family: "Quicksand", sans-serif;
 }
@@ -40,13 +41,15 @@ html, body {
   font-style: normal;
 }
 .shadow-lg {
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .card {
   border-radius: 32px !important;
   corner-shape: squircle;
   border: 2.5px solid #212529 !important;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .btn {
   font-weight: 600;
@@ -54,10 +57,11 @@ html, body {
   /*border: 1.9px solid #000000;*/
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .btn:hover {
-  transform: translate(2px,2px);
+  /* transform: translate(2px,2px); */
   border: 1.9px solid transparent;
   box-shadow: none !important;
 }
@@ -71,7 +75,8 @@ html, body {
   border: 2.5px solid #000000;
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000 !important; */
+  box-shadow: none !important;
 }
 .form:focus {
   border-color: #000000;

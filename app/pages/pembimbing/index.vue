@@ -7,14 +7,14 @@
       </span>
     </div>
     <div class="card-body">
-      <div v-if="teachers_jjm > 0" class="alert alert-secondary">Ada <span class="fw-bold">{{ teachers_jjm }}</span> Guru yang belum memenuhi Jumlah Jam Mengajar (JP)</div>
+      <div v-if="teachers_jjm > 0" class="alert alert-secondary small">Ada <span class="fw-bold">{{ teachers_jjm }}</span> Guru yang belum memenuhi Jumlah Jam Mengajar (JP)</div>
 
       <div class="row">
         <div class="col-lg-6">
           <div class="my-3 mt-0">
             <!-- <input type="search" @input="searchByKeyword" v-model="keyword" class="form form-control" placeholder="Cari nama atau NIP..." /> -->
-            <input v-if="role == 'wakasek' || role == 'tu'" type="search" v-model="keyword" class="form form-control form-control-lg" placeholder="Cari username/nama" />
-            <input v-else type="search" v-model="keyword" class="form form-control form-control-lg" placeholder="Cari username/nama" />
+            <input v-if="role == 'wakasek' || role == 'tu'" type="search" v-model="keyword" class="form form-control form-control" placeholder="Cari username/nama" />
+            <input v-else type="search" v-model="keyword" class="form form-control form-control" placeholder="Cari username/nama" />
           </div>
         </div>
         <div class="col align-content-center">
@@ -52,12 +52,14 @@
               </NuxtLink>
             </div>
 
-            <span v-if="pembimbing.jjm < 2" class="badge border border-1 border-grey text-muted rounded-pill me-1">{{ pembimbing.jjm }} jp</span>
-            <span v-else class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.jjm }} jp</span>
-            <span v-if="pembimbing.konversi_jjm_ke_jumlah_siswa > 0" class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.konversi_jjm_ke_jumlah_siswa }} siswa</span>
+            <span v-if="$device.isDesktop">
+              <span v-if="pembimbing.jjm < 2" class="badge border border-1 border-grey text-muted rounded-pill me-1">{{ pembimbing.jjm }} jp</span>
+              <span v-else class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.jjm }} jp</span>
+              <span v-if="pembimbing.konversi_jjm_ke_jumlah_siswa > 0" class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.konversi_jjm_ke_jumlah_siswa }} siswa</span>
 
-            <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Manajemen</span>
-            <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru Pembimbing</span>
+              <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Manajemen</span>
+              <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru Pembimbing</span>
+            </span>
           </li>
         </nuxt-link>
 
@@ -95,7 +97,7 @@
     <!-- modal reset password -->
     <div class="modal" id="reset-password" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border border-2 border-dark shadow-lg">
+        <div class="modal-content border border-3 border-dark shadow-lg">
           <div class="modal-header h4 text-bg-white quicksand border-bottom border-bottom-0">
             Reset Password
           </div>

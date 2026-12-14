@@ -18,7 +18,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
 
 html, body {
-  background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed;
+  /* background: #fff url('~/assets/img/bg.webp') no-repeat center bottom fixed; */
+  background-color: #fff;
   background-size: cover;
   font-family: "Quicksand", sans-serif;
   font-weight: 500;
@@ -33,7 +34,8 @@ html, body {
   border-radius: 32px !important;
   corner-shape: squircle;
   border: 2.5px solid #000000 !important;
-  box-shadow: 0.2rem 0.2rem 0 #000000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000000 !important; */
+  box-shadow: none !important;
 }
 .card .card-header {
   border-bottom: 2.5px solid #000 !important;
@@ -71,11 +73,12 @@ a.link {
   /* border: 1.9px solid transparent !important; */
   border-radius: 32px !important;
   corner-shape: squircle;
-  box-shadow: 0.2rem 0.2rem 0 #000000 !important;
+  /* box-shadow: 0.2rem 0.2rem 0 #000000 !important; */
+  box-shadow: none !important;
 }
 
 .btn:hover {
-  transform: translate(2px,2px);
+  /* transform: translate(2px,2px); */
   /* border: 1.9px solid transparent !important; */
   box-shadow: none !important;
 }

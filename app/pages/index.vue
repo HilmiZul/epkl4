@@ -116,17 +116,19 @@
           </div>
 
           <div class="col-md-3">
-            <div class="card">
-              <div class="card-body">
-                <h2 v-if="!isLoadingPeserta" class="fw-bold">{{ jumlah_peserta }}</h2>
-                <h4 v-else>
-                  <p class="placeholder-glow">
-                    <span class="placeholder col-6"></span>
-                  </p>
-                </h4>
-                <span class="fw-normal">Pesetrta</span>
+            <NuxtLink to="/peserta" class="link border-0">
+              <div class="card">
+                <div class="card-body">
+                  <h2 v-if="!isLoadingPeserta" class="fw-bold">{{ jumlah_peserta }}</h2>
+                  <h4 v-else>
+                    <p class="placeholder-glow">
+                      <span class="placeholder col-6"></span>
+                    </p>
+                  </h4>
+                  <span class="fw-normal">Pesetrta <i class="bi bi-arrow-up-right-square"></i></span>
+                </div>
               </div>
-            </div>
+            </NuxtLink>
           </div>
         </div>
 

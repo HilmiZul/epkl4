@@ -10,7 +10,7 @@
       <div class="row">
         <div class="col-lg-6">
           <div class="my-3 mt-0 input-group">
-            <input v-model="keyword" type="search" class="form form-control form-control-lg" placeholder="Cari nama elemen / tujuan" />
+            <input v-model="keyword" type="search" class="form form-control" placeholder="Cari nama elemen / tujuan" />
           </div>
         </div>
         <div class="col align-content-center">
