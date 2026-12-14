@@ -1,5 +1,10 @@
 # Changelog
 
+### 5.3 (14 Desember 2026)
+
+- feat(ui): redesign compoents witout shadow
+- bug fix and improvement
+
 ### 5.2.11 (10 Desember 2026)
 
 - fix(leger): only public and valid journals can display leger nilai
