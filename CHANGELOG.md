@@ -3,6 +3,8 @@
 ### 5.3 (14 Desember 2026)
 
 - feat(ui): redesign compoents witout shadow
+- feat(filter): IDUKA can filter by PIC Sekolah and or mutiple filter with keyword and archive
+- fix(loadmore): including filter in loadmore function when results more than per page
 - bug fix and improvement
 
 ### 5.2.11 (10 Desember 2026)
