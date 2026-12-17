@@ -7,7 +7,7 @@
     </div>
     <div class="card-body text-dark">
       <p class="text-muted small">
-        Diperbaharui pada 15 Juli 2026
+        Diperbaharui pada 17 Desember 2026
       </p>
       <h5 class="fw-bold">Akun Anggota e-PKL</h5>
       <ul>
@@ -79,6 +79,7 @@
       <ul>
         <li>Guru Pembimbing dapat memberikan dukungan berupa komentar tertulis pada Jurnal peserta.</li>
         <li>Komentar dapat berupa motivasi atau apresiasi dan kritik yang membangun.</li>
+        <li>Dilarang berkomentar yang mengandung SARA, pelecehan dan pencemaran nama baik.</li>
       </ul>
       <h5 class="fw-bold">Terkait Leger Nilai</h5>
       <ul>
