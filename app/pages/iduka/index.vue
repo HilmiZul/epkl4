@@ -9,7 +9,7 @@
     </div>
     <div class="card-body small">
       <div class="row">
-        <div class="col-lg-6">
+        <div class="col-lg-4">
           <form @submit.prevent="getCompanies">
             <div class="my-3 mt-0 input-group">
               <input type="search" v-model="keyword" class="form form-control form-control" placeholder="Cari nama IDUKA" />
@@ -26,14 +26,24 @@
             </select>
           </div>
         </div>
-        <div v-if="role == 'tu' || role == 'wakasek'" class="col-lg-3">
+        <div v-if="role == 'tu' || role == 'wakasek'" class="col-lg-2">
           <div class="my-3 mt-0">
             <select v-model="selectedProkel" @change="getCompanies" class="form form-select">
-              <option value="">Semua Jurusan</option>
+              <option value="">Semua</option>
               <option v-for="p in opsiProkel" :key="p.id" :value="p.id">{{ p.nama }}</option>
             </select>
           </div>
         </div>
+
+        <div v-if="role == 'jurusan'" class="col-lg-2">
+          <div class="my-3 mt-0">
+            <select v-model="selected_pic_sekolah" @change="getCompanies" class="form form-select">
+              <option value="">PIC Sekolah</option>
+              <option v-for="p in opsi_pic_sekolah" :key="p.id" :value="p.id">{{ p.nama }}</option>
+            </select>
+          </div>
+        </div>
+
         <div class="col align-content-center">
           <LoadingPlaceholder v-if="isLoading" col="12" row="1" />
           <span v-else>
@@ -196,6 +206,7 @@ let user = usePocketBaseUser()
 let role = user?.user.value.role
 let companies = ref([])
 let isLoading = ref(true)
+let isLoadingPIC = ref(true)
 let isLoadingModalDelete = ref(false)
 let isLoadingModalCatatan = ref(false)
 let isSending = ref(false)
@@ -215,6 +226,22 @@ let selectedProkel = ref('')
 let selectedArchive = ref('hide')
 let searchActivated = ref(false)
 let arsip = ref(0)
+
+let selected_pic_sekolah = ref('')
+let opsi_pic_sekolah = ref([])
+
+async function getPICSekolahByProkel() {
+  isLoadingPIC.value = true
+
+  let response = await client.collection('teacher_users').getFullList({
+    filter: `program_keahlian~"${prokel}"`
+  })
+
+  if(response) {
+    opsi_pic_sekolah.value = response
+    isLoadingPIC.value = false
+  }
+}
 
 async function hapusData(id) {
   client.autoCancellation(false)
@@ -243,23 +270,42 @@ async function searchByKeyword() {
 async function getCompanies(loading=true) {
   isLoading.value = loading
   let searchFilter = ''
-  let filterQuery = `program_keahlian = "${user.user.value.program_keahlian}"`
+  let filterQuery = `program_keahlian ~ "${user.user.value.program_keahlian}"`
+
   if(keyword.value != '') {
     searchActivated.value = true
     if(selectedArchive.value == 'arsip') {
       searchFilter = ` && nama~"${keyword.value}" && isArchive=true`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && isArchive=true && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
     } else if(selectedArchive.value == 'hide') {
       searchFilter = ` && nama~"${keyword.value}" && isArchive=false`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && isArchive=false && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
     } else {
       searchFilter = ` && nama~"${keyword.value}"`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
     }
   } else {
     searchActivated.value = false
     if(selectedArchive.value == 'arsip') {
       searchFilter = ` && isArchive=true`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && isArchive=true && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
     }
     else if(selectedArchive.value == 'hide') {
       searchFilter = ` && isArchive=false`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && isArchive=false && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    }
+    else if(selected_pic_sekolah.value) {
+      searchFilter = ` && pembimbing_sekolah="${selected_pic_sekolah.value}"`
     }
   }
 
@@ -303,12 +349,42 @@ async function pagination(page, loading=true) {
   isMovingPage.value = true
   let searchFilter = ''
   let filterQuery = `program_keahlian = "${user.user.value.program_keahlian}"`
-  // filter by arsip
-  if(selectedArchive.value == 'arsip') {
-    searchFilter = ` && isArchive=true`
-  }
-  else if(selectedArchive.value == 'hide') {
-    searchFilter = ` && isArchive=false`
+
+  if(keyword.value != '') {
+    searchActivated.value = true
+    if(selectedArchive.value == 'arsip') {
+      searchFilter = ` && nama~"${keyword.value}" && isArchive=true`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && isArchive=true && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    } else if(selectedArchive.value == 'hide') {
+      searchFilter = ` && nama~"${keyword.value}" && isArchive=false`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && isArchive=false && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    } else {
+      searchFilter = ` && nama~"${keyword.value}"`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && nama~"${keyword.value}"  && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    }
+  } else {
+    searchActivated.value = false
+    if(selectedArchive.value == 'arsip') {
+      searchFilter = ` && isArchive=true`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && isArchive=true && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    }
+    else if(selectedArchive.value == 'hide') {
+      searchFilter = ` && isArchive=false`
+      if(selected_pic_sekolah.value) {
+        searchFilter = ` && isArchive=false && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+      }
+    }
+    else if(selected_pic_sekolah.value) {
+      searchFilter = ` && pembimbing_sekolah="${selected_pic_sekolah.value}"`
+    }
   }
 
   // filter by role
@@ -419,6 +495,8 @@ onMounted(() => {
   getCompanies()
   getProkelForOption()
   getCompaniesArchived()
+  getPICSekolahByProkel()
+
   client.collection('iduka').subscribe('*', function(e) {
     if(e.action == 'delete' || e.action == 'update') {
       getCompanies(false)
