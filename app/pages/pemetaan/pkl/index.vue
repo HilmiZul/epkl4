@@ -22,7 +22,7 @@
 
         <div v-if="role == 'admin' || role == 'jurusan'" class="col-md-3 mb-3">
           <select @change="getPemetaan" v-model="selectedPembimbing" name="filterPembimbing" id="" class="form form-select">
-            <option value="">Semua Pembimbing</option>
+            <option value="">Semua PIC Sekolah</option>
             <option v-for="p in pembimbing" :key="p.id" :value="p.id">{{ p.nama }}</option>
           </select>
         </div> 
