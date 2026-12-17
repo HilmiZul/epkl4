@@ -4,13 +4,11 @@
   <div class="card mt-3">
     <div class="card-body text-dark">
       <p>
-        <strong>e-PKL</strong> (<strong>PKL</strong> stand for Praktik Kerja Lapangan) is an internship mapping app.
-        I developed this project purely for fun after the Head of the Software Eng. Dept. challenged me to 
-        create an application that can generate official letters.
+        <strong>e-PKL</strong> (Praktik Kerja Lapangan) is an app for managing internship placements, journals and reports/grades.
+        I built this project just for fun.
       </p>
       <p>
-        Original written in Python (with Django Framework) since 2018 and rewrite to Javascript (with Vue Framework) in
-        2022.
+        Originally written in Python (Django) in 2018 and rewritten in Javascript (Vue) in 2022.
       </p>
       <!-- <p> -->
       <!--   This project is an open source software under MIT Licensed. Feel free if you want to contribute to this -->
@@ -18,10 +16,8 @@
       <!-- </p> -->
 
       <div>
-        Thanks to
+        Thanks to these folks:
         <ul>
-          <li>Taufik Hidayat</li>
-          <li>Deni Ridwan</li>
           <li>Urfan</li>
           <li>Pram</li>
           <li>Reza</li>
