@@ -56,6 +56,10 @@
         <li>
           Kami juga menggunakan nilai PKL untuk Rapor dan Sertifkat (bagi yang menitipkan).
         </li>
+        <li>
+          Adapun informasi yang ditampilkan pada Website utama <nuxt-link to="https://epkl.web.id" target="_blank">https://epkl.web.id</nuxt-link>
+          seperti angka statistik dan potongan isi Jurnal terbaru, tanpa menampilkan identitas Peserta maupun IDUKA, Kami pastikan informasi tersebut sangat terbatas.
+        </li>
       </ul>
 
       <h5 class="fw-bold text-grey">Bagaimana Kami Menjaga Keamanan Informasi Anda</h5>
@@ -68,10 +72,6 @@
         <li>
           Selain itu kami membatasi akses terhadap semua informasi yang tersimpan pada
           aplikasi e-PKL, dengan kata lain hanya yang memiliki akun dan otoritas tertentu yang dapat mengakses informasi didalam aplikasi e-PKL.
-        </li>
-        <li>
-          Adapun informasi yang ditampilkan pada Website utama <nuxt-link to="https://epkl.web.id" target="_blank">https://epkl.web.id</nuxt-link>
-          seperti angka statistik dan potongan isi Jurnal terbaru, tanpa menampilkan identitas Peserta maupun IDUKA, Kami pastikan informasi tersebut sangat terbatas.
         </li>
         <li>
           Apabila seluruh/salah satu informasi terekspos dan disalahgunakan dengan/tanpa sengaja oleh Anda, maka itu menjadi tanggung jawab Anda.
