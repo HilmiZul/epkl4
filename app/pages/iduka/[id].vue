@@ -1,12 +1,16 @@
 <template>
   <div class="card">
     <div class="card-header">
-      <loading-placeholder v-if="isLoading" col="5" row="1" />
-      <span v-else class="h5 quicksand fw-bold text-muted">IDUKA / <span class="text-dark">{{ form.nama }}</span>
-        <span v-if="form.isArchive" class="badge bg-dark fw-bold ms-3">Arsip</span>
+      <span v-if="isLoading">
+        <loading-placeholder col="5" row="1" />
       </span>
-      <span class="float-end">
-        <NuxtLink to="/iduka" class="btn btn-light btn-sm border border-2 border-dark">kembali</NuxtLink>
+      <span v-else>
+        <span class="h5 quicksand fw-bold text-muted">IDUKA / <span class="text-dark">{{ form.nama }}</span>
+          <span v-if="form.isArchive" class="badge bg-dark fw-bold ms-3">Arsip</span>
+        </span>
+        <span class="float-end">
+          <NuxtLink to="/iduka" class="btn btn-light btn-sm border border-2 border-dark">kembali</NuxtLink>
+        </span>
       </span>
     </div>
     <div class="card-body">

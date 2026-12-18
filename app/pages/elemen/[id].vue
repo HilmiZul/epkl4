@@ -1,10 +1,14 @@
 <template>
   <div class="card">
     <div class="card-header">
-      <loading-placeholder v-if="isLoading" col="5" row="1" />
-      <span v-else class="h5 quicksand fw-bold text-muted">Update Elemen / <span class="text-dark">{{ form.elemen }}</span></span>
-      <span class="float-end">
-        <nuxt-link to="/elemen" class="btn btn-light btn-sm border border-2 border-dark">Kembali</nuxt-link>
+      <span v-if="isLoading">
+        <loading-placeholder col="5" row="1" />
+      </span>
+      <span v-else>
+        <span class="h5 quicksand fw-bold text-muted">Update Elemen / <span class="text-dark">{{ form.elemen }}</span></span>
+        <span class="float-end">
+          <nuxt-link to="/elemen" class="btn btn-light btn-sm border border-2 border-dark">Kembali</nuxt-link>
+        </span>
       </span>
     </div>
     <div class="card-body">

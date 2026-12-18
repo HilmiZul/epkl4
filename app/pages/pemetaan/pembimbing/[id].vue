@@ -1,11 +1,15 @@
 <template>
   <div class="card">
     <div class="card-header">
-      <span class="h5 quicksand text-muted fw-bold">Pemetaan Pembimbing / Tambah Peserta / </span>
-      <span v-if="!isLoading" class="h5 quicksand text-grey fw-bold">{{ pemetaan.expand.pembimbing.nama }}</span>
-      <p v-else class="placeholder-glow"><span class="placeholder col-3"></span></p>
-      <span class="float-end">
-        <NuxtLink to="/pemetaan/pembimbing" class="btn btn-light btn-sm border border-2 border-dark">kembali</NuxtLink>
+      <span v-if="isLoading">
+        <loading-placeholder col="5" row="1" />
+      </span>
+      <span v-else>
+        <span class="h5 quicksand text-muted fw-bold">Pemetaan Pembimbing / Tambah Peserta / </span>
+        <span class="h5 quicksand text-grey fw-bold">{{ pemetaan.expand.pembimbing.nama }}</span>
+        <span class="float-end">
+          <NuxtLink to="/pemetaan/pembimbing" class="btn btn-light btn-sm border border-2 border-dark">kembali</NuxtLink>
+        </span>
       </span>
     </div>
     <div class="card-body">
