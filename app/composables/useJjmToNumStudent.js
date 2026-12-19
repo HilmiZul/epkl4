@@ -13,6 +13,7 @@ export const useJjmToNumStudent = (jumlahSiswa, jjm) => {
 
   // let setRombel
   let koefisien = (ROMBEL * JP_PKL) / jumlahSiswa
+  let pembulatan_koefisien = Math.floor(koefisien * 100) / 100
 
   // if(jurusan == 'PPLG') {
   //   setRombel = rombel.rpl
@@ -35,7 +36,7 @@ export const useJjmToNumStudent = (jumlahSiswa, jjm) => {
   //   koefisien = (setRombel * JP_PKL) / jumlahSiswa
   // }
 
-  let result = Math.round(jjm / koefisien) || 0
+  let result = Math.round(jjm / pembulatan_koefisien) || 0
 
   return { result }
 }
