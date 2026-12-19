@@ -3,6 +3,7 @@
 ### 5.3.1 (18 Desember 2026)
 
 - fix(ui): wrap loading skeleton with `span` to solve `br` while active in Chrome and `br` effect when inactive in Safari
+- fix: koefisien 2 numb after coma
 
 ### 5.3 (14 Desember 2026)
 
