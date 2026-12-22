@@ -82,8 +82,8 @@
               <label for="role">Role</label>
               <select v-model="form.role" id="role" class="form form-control form-select form-select-lg" required>
                 <option disabled value="">—</option>
-                <option value="jurusan">Manajemen</option>
-                <option value="guru">Guru Pembimbing</option>
+                <option value="jurusan">Jurusan</option>
+                <option value="guru">Guru</option>
               </select>
             </div>
 

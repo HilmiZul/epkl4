@@ -57,8 +57,8 @@
               <span v-else class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.jjm }} jp</span>
               <span v-if="pembimbing.konversi_jjm_ke_jumlah_siswa > 0" class="badge text-bg-dark rounded-pill me-1">{{ pembimbing.konversi_jjm_ke_jumlah_siswa }} siswa</span>
 
-              <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Manajemen</span>
-              <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru Pembimbing</span>
+              <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Jurusan</span>
+              <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru</span>
             </span>
           </li>
         </nuxt-link>
@@ -77,8 +77,8 @@
 
             <div v-else class="text-muted mb-2">
               {{ pembimbing.username}} &#8212;
-              <span v-if="pembimbing.role == 'jurusan'">Manajemen</span>
-              <span v-else>Guru Pembimbing</span>
+              <span v-if="pembimbing.role == 'jurusan'">Jurusan</span>
+              <span v-else>Guru</span>
             </div>
           </div>
 
@@ -86,8 +86,8 @@
           <span v-else class="badge border border-1 border-grey text-muted rounded-pill me-2">{{ pembimbing.jjm }} jp</span>
 
           <span v-if="role == 'jurusan'">
-            <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Manajemen</span>
-            <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru Pembimbing</span>
+            <span v-if="pembimbing.role == 'jurusan'" class="badge border border-1 border-grey text-muted rounded-pill">Jurusan</span>
+            <span v-else class="badge border border-1 border-grey text-muted rounded-pill">Guru</span>
           </span>
         </li>
       </ul>
