@@ -20,6 +20,32 @@
         <li>e-PKL berhak menonaktifkan akun anggota apabila terjadi hal lain misalnya perubahan jadwal atau cuti.</li>
       </ul>
 
+      <h5 class="fw-bold">Terkait IDUKA</h5>
+      <ul>
+        <li>HUBIN bersama Kepala Program Keahlian wajib meninjau kembali IDUKA yang tercatat baik itu yang terbaru atau dari sebelumnya.</li>
+        <li>HUBIN berhak mengubah informasi IDUKA yang sudah tercat pada masing-masing Program Keahlian.</li>
+        <li>Kepala Program Keahlian wajib menambahkan IDUKA baru dari hasil penelusuran/penjajakan atau dari calon Peserta.</li>
+        <li>Kepala Program Keahlian wajib memetakan Guru sebagai <strong>PIC Sekolah</strong> untuk penanggung jawab dan monitoring IDUKA.</li>
+        <li>Guru yang menjadi <strong>PIC Sekolah</strong> wajib melakukan <strong>monitoring</strong> dan bertanggungjawab terhadap IDUKA tersebut.</li>
+        <li>Guru yang menjadi <strong>PIC Sekolah</strong> belum tentu menjadi Pembimbing (validator) <em>online</em> untuk Jurnal dan Leger Nilai.</li>
+        <li>PIC sekolah akan menjadi dasar terbitnya Surat Tugas Monitoring dan Penjemputan yang dibuat oleh Tata Usaha.</li>
+        <li>Pada informasi Peserta, Guru yang memonitoring akan tampil sebagai <strong>PIC Sekolah</strong>.</li>
+      </ul>
+
+      <h5 class="fw-bold">Terkait Pemataan Pembimbing</h5>
+      <p>
+        Mengacu pada Panduan PKL sebagai mata pelajaran dalam implementasi kurikulum merdeka, Pembimbing PKL diutamakan bagi Guru yang 
+        mata pelajarannya diganti menjadi mapel PKL/mengajar dikelas XII.
+      </p>
+      <ul>
+        <li>Pemetaan Pembimbing dimaksudkan sebagai <strong>konversi jumlah JP ke berapa Peserta</strong> yang dibimbingnya.</li>
+        <li>Kurikulum wajib memasukkan total JP guru yang mengajar di kelas XII pada daftar Pembimbing.</li>
+        <li>Kepala Program Keahlian wajib memetakan Guru yang terdaftar ke satu atau lebih Peserta.</li>
+        <li>Guru Pembimbing wajib memantau Peserta secara <em>online</em> menjadi validator Jurnal, Leger Nilai dan Rapor Peserta.</li>
+        <li>Pemetaan Pembimbing x Peserta ini akan menjadi dasar Peserta dapat mengirim Jurnal dan Leger Nilai.</li>
+        <li>Pada informasi Peserta, Pembimbing akan ditampilkan sebagai <strong>Validator</strong></li>
+      </ul>
+
       <h5 class="fw-bold">Alur Pemetaan PKL</h5>
       <ul>
         <li>Hanya peserta didik yang sudah tuntas nilai rapor 4 semester terakhir yang dapat dipetakan.</li>
