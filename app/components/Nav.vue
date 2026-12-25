@@ -9,7 +9,7 @@
           <nav>
             <ol class="list-group list-group-flush quicksand fw-bold">
               <nuxt-link to="/" :activeClass="activeClass">
-                <li class="list-group-item"><i class="bi bi-pie-chart-fill"></i> Overview</li>
+                <li class="list-group-item"><i class="bi bi-house-door"></i> Home</li>
               </nuxt-link>
               <nuxt-link to="/profil" v-if="role ==='admin' || role === 'jurusan' || role === 'guru'" :activeClass="activeClass">
                 <li class="list-group-item"><i class="bi bi-person-fill"></i> Profil</li>
