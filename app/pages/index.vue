@@ -3,7 +3,7 @@
     <!-- ROLE: ADMIN & JURUSAN (MANAJEMEN) -->
     <div v-if="role == 'admin' || role == 'jurusan'" class="card">
       <div class="card-header">
-        <span class="h5 quicksand fw-bold"><i class="bi bi-pie-chart-fill"></i> Overview</span>
+        <span class="h5 quicksand fw-bold"><i class="bi bi-house-door"></i> Home</span>
       </div>
       <div class="card-body">
         <!--<div class="alert alert-info alert-dismissible small">
