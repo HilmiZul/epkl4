@@ -3,6 +3,7 @@
 ### 5.3.2 (22 Desember 2026)
 
 - fix: menyamakan antara label dengan data asli dari database. role pada pembimbing.
+- chore(ui): rename Overview to Home
 
 ### 5.3.1 (18 Desember 2026)
 
