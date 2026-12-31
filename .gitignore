@@ -6,3 +6,4 @@ tes.env
 .data
 bun.lockb
 package-lock.json
+.DS_Store
