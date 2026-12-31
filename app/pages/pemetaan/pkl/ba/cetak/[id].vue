@@ -41,7 +41,7 @@
 
         <div class="mt-3 text-center fw-bold">BERITA ACARA PENYERAHAN SISWA PESERTA PKL</div>
         <div class="text-center fw-bold">SMK NEGERI 4 TASIKMALAYA</div>
-        <div class="mb-3 text-center fw-bold">TAHUN PELAJARAN {{ tahun-1 }}/{{ tahun }}</div>
+        <div class="mb-3 text-center fw-bold">TAHUN PELAJARAN 2026/2027</div>
 
         <p>
           Pada hari ……………..…Tanggal ……… Bulan  Januari tahun Dua Ribu Dua Puluh Enam. <br>
