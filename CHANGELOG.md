@@ -1,5 +1,9 @@
 # Changelog
 
+### 5.3.3 (31 Desember 2026)
+
+- fix(temporary): static tahun pelajaran berica acara
+
 ### 5.3.2 (22 Desember 2026)
 
 - fix: menyamakan antara label dengan data asli dari database. role pada pembimbing.
